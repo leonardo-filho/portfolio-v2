@@ -250,3 +250,6 @@ button { font: inherit; }
   .site-header, body > footer, .skip-link, .footer { display: none !important; }
   .portfolio-document { width: 210mm; min-height: 297mm; margin: 0; box-shadow: none; }
 }
+
+/* Content kept in the HTML for crawlers but collapsed on screen. */
+[hidden] { display: none !important; }

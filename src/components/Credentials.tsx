@@ -9,7 +9,6 @@ export default function Credentials({ locale }: { locale: Locale }) {
   const [expanded, setExpanded] = useState(false);
   const t = copy[locale].credentials;
   const profile = resumeByLocale[locale];
-  const visibleCerts = expanded ? certifications : certifications.slice(0, 3);
   return (
     <section id="credentials" className="section credentials-section">
       <div className="section-heading split-heading light"><div><p className="eyebrow">04 · {t.eyebrow}</p><h2>{t.title}</h2></div><p>{t.description}</p></div>
@@ -23,7 +22,7 @@ export default function Credentials({ locale }: { locale: Locale }) {
         <div className="cert-column">
           <h3>{t.certifications}</h3>
           <div className="cert-grid">
-            {visibleCerts.map((cert, index) => <article key={cert.name} className={cert.featured ? "featured-cert" : ""}>
+            {certifications.map((cert, index) => <article key={cert.name} className={cert.featured ? "featured-cert" : ""} hidden={!expanded && index >= 3}>
               <div className="cert-top"><span>{t.types[cert.type]} · {cert.year}</span>{index === 0 && <b>{t.latest}</b>}</div>
               <h4>{cert.name}</h4><p>{cert.issuer}</p>
               {cert.url ? <a href={cert.url} target="_blank" rel="noreferrer">{t.verify}<FiArrowUpRight/></a> : cert.credentialId ? <small>ID {cert.credentialId}</small> : null}
